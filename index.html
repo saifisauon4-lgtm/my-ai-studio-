@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101020">
+<title>MY AI STUDIO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101020;color:white;font-family:Arial,sans-serif}
+header{padding:20px;background:#19192d;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:bold;color:#b99aff}
+.tag{font-size:11px;color:#aaa}
+nav{display:flex;gap:8px;padding:12px;overflow-x:auto;background:#19192d}
+nav button,.btn{border:0;border-radius:10px;padding:12px 16px;background:#292942;color:white;font-size:14px}
+nav button.active,.primary{background:linear-gradient(120deg,#7652ed,#a14bdb);color:white}
+main{padding:18px;max-width:700px;margin:auto}
+h2{font-size:23px}
+.sub{color:#aaa;font-size:14px;line-height:1.6}
+.panel{background:#1b1b30;padding:17px;border-radius:16px;margin:15px 0}
+textarea,input,select{width:100%;padding:14px;background:#101020;color:white;border:1px solid #393952;border-radius:10px;margin:8px 0;font-size:15px}
+textarea{height:110px;resize:vertical}
+button{cursor:pointer}
+.primary{width:100%;padding:15px;border:0;border-radius:11px;font-size:16px;font-weight:bold;margin-top:12px}
+.upload{display:block;text-align:center;border:2px dashed #65549c;padding:25px;border-radius:13px;color:#c7b5ff;margin:12px 0}
+.preview{max-width:100%;max-height:300px;display:block;margin:12px auto;border-radius:12px}
+.hidden{display:none!important}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:#252541;padding:18px;border-radius:13px;text-align:center}
+.tile strong{display:block;margin:9px}
+.small{font-size:12px;color:#aaa}
+footer{text-align:center;color:#777;padding:25px;font-size:12px}
+.notice{background:#302a45;color:#e1d3ff;padding:12px;border-radius:10px;font-size:13px;line-height:1.5}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <div class="logo">✦ MY AI STUDIO</div>
+  <div class="tag">YOUR PERSONAL AI CREATION SPACE</div>
+ </div>
+ <span>💜</span>
+</header>
+
+<nav>
+ <button class="active" onclick="showPage('home',this)">Home</button>
+ <button onclick="showPage('image',this)">Image AI</button>
+ <button onclick="showPage('video',this)">Video AI</button>
+ <button onclick="showPage('library',this)">My Creations</button>
+</nav>
+
+<main>
+<section id="home">
+ <h2>Welcome to your Studio ✨</h2>
+ <p class="sub">Create images, videos and cinematic projects in one place.</p>
+ <div class="grid">
+  <div class="tile" onclick="showPage('image')">🎨<strong>Image Studio</strong><span class="small">Create & Preview</span></div>
+  <div class="tile" onclick="showPage('video')">🎬<strong>Video Studio</strong><span class="small">Create & Preview</span></div>
+ </div>
+ <div class="panel">
+  <h3>🚀 Your Creative Workspace</h3>
+  <p class="sub">Write prompts, upload references and manage your projects.</p>
+  <div class="notice">Demo mode: AI generation will become available after connecting an AI model.</div>
+ </div>
+ <div class="panel">
+  <h3>My Studio Features</h3>
+  <p class="sub">✓ Image workspace<br>✓ Video workspace<br>✓ Reference uploads<br>✓ Local preview<br>✓ Creation library</p>
+ </div>
+</section>
+
+<section id="image" class="hidden">
+ <h2>🎨 AI Image Studio</h2>
+ <p class="sub">Describe the image you want to create.</p>
+ <div class="panel">
+  <label>Image Prompt</label>
+  <textarea id="iprompt" placeholder="Describe your dream image..."></textarea>
+  <label>Art Style</label>
+  <select id="istyle">
+   <option>Realistic</option><option>Anime</option>
+   <option>Cinematic</option><option>3D Render</option>
+   <option>Fantasy</option><option>Portrait</option>
+  </select>
+  <label class="upload">📁 Upload Reference Image
+   <input type="file" id="imagefile" accept="image/*" hidden onchange="previewFile(this,'imagepreview')">
+  </label>
+  <img id="imagepreview" class="preview hidden">
+  <button class="primary" onclick="demo('image')">Generate Image</button>
+  <p class="small" id="imsg">AI model not connected yet.</p>
+ </div>
+</section>
+
+<section id="video" class="hidden">
+ <h2>🎬 AI Video Studio</h2>
+ <p class="sub">Prepare your video prompt and reference image.</p>
+ <div class="panel">
+  <label>Video Prompt</label>
+  <textarea id="vprompt" placeholder="Describe your video scene and camera movement..."></textarea>
+  <label>Video Type</label>
+  <select>
+   <option>Image to Video</option>
+   <option>Text to Video</option>
+   <option>Cinematic Video</option>
+   <option>Anime Video</option>
+  </select>
+  <label>Duration</label>
+  <select><option>5 Seconds</option><option>10 Seconds</option></select>
+  <label class="upload">📁 Upload Reference Image
+   <input type="file" accept="image/*" hidden onchange="previewFile(this,'videopreview')">
+  </label>
+  <img id="videopreview" class="preview hidden">
+  <button class="primary" onclick="demo('video')">Generate Video</button>
+  <p class="small" id="vmsg">AI model not connected yet.</p>
+ </div>
+</section>
+
+<section id="library" class="hidden">
+ <h2>📂 My Creations</h2>
+ <p class="sub">Your uploaded previews appear here during this session.</p>
+ <div id="gallery" class="panel">
+  <p class="small">No creations yet. Upload an image or video to preview it.</p>
+ </div>
+</section>
+</main>
+
+<footer>MY AI STUDIO · PERSONAL CREATIVE WORKSPACE</footer>
+
+<script>
+function showPage(id,btn){
+ document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ else document.querySelectorAll('nav button')[0].classList.toggle('active',id==='home');
+}
+function previewFile(input,target){
+ const file=input.files[0];
+ if(!file)return;
+ const url=URL.createObjectURL(file);
+ const img=document.getElementById(target);
+ img.src=url;
+ img.classList.remove('hidden');
+ const gallery=document.getElementById('gallery');
+ if(file.type.startsWith('image/')){
+  const item=document.createElement('img');
+  item.src=url;
+  item.className='preview';
+  if(gallery.querySelector('.small'))gallery.innerHTML='';
+  gallery.appendChild(item);
+ }
+}
+function demo(type){
+ const prompt=document.getElementById(type==='image'?'iprompt':'vprompt').value.trim();
+ if(!prompt){
+  alert('Please write your prompt first.');
+  return;
+ }
+ document.getElementById(type==='image'?'imsg':'vmsg').textContent=
+ 'Your prompt is ready. Connect a compatible free AI model to generate real '+type+'.';
+ alert('Demo mode: Your prompt is ready. Real AI generation is not connected yet.');
+}
+</script>
+</body>
+</html>
